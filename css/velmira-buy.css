@@ -1,0 +1,346 @@
+
+/* =========================================
+   IYCO — VELMIRA MODEL SELECTION
+========================================= */
+
+.velmira-buy-page {
+    min-height: 100vh;
+    padding-bottom: 100px;
+    background: #08090b;
+    color: #f1f1f1;
+    font-family: inherit;
+}
+
+.velmira-buy-page *,
+.velmira-buy-page *::before,
+.velmira-buy-page *::after {
+    box-sizing: border-box;
+}
+
+/* HERO */
+
+.velmira-hero {
+    min-height: 350px;
+    padding: 75px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at center,
+        #30343a 0%,
+        #171a1e 48%,
+        #08090b 100%
+    );
+    border-bottom: 1px solid #292d32;
+}
+
+.velmira-hero .eyebrow {
+    color: #a5abb2;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.velmira-hero h1 {
+    margin: 25px 0 15px;
+    font-size: clamp(55px, 8vw, 95px);
+    font-weight: 300;
+    letter-spacing: 8px;
+}
+
+.velmira-hero p {
+    color: #9299a1;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+/* CATALOG */
+
+.velmira-catalog {
+    width: 90%;
+    max-width: 1350px;
+    margin: 0 auto;
+}
+
+.velmira-catalog-heading {
+    padding: 65px 0 35px;
+    text-align: center;
+}
+
+.velmira-catalog-heading > span {
+    color: #9299a1;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.velmira-catalog-heading h2 {
+    margin: 15px 0 10px;
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: 400;
+}
+
+.velmira-catalog-heading p {
+    color: #92979e;
+    font-size: 12px;
+}
+
+/* SEARCH */
+
+.velmira-catalog-search {
+    width: 100%;
+    max-width: 650px;
+    height: 58px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #343a41;
+    border-radius: 14px;
+    background: #111418;
+    transition: border-color .3s ease;
+}
+
+.velmira-catalog-search:focus-within {
+    border-color: #aab2bb;
+}
+
+.velmira-search-icon {
+    color: #aab2bb;
+    font-size: 25px;
+}
+
+.velmira-catalog-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #f1f1f1;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.velmira-catalog-search input::placeholder {
+    color: #777e87;
+}
+
+.velmira-catalog-search input::-webkit-search-cancel-button {
+    cursor: pointer;
+}
+
+.velmira-search-label {
+    color: #777e87;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.velmira-search-count {
+    margin: 22px 0 15px;
+    color: #858d96;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* MODEL LIST */
+
+.velmira-model-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* MODEL CARD */
+
+.velmira-model-card {
+    width: 100%;
+    min-height: 300px;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    border: 1px solid #292f35;
+    border-radius: 20px;
+    background: linear-gradient(110deg, #15191e, #0d1013);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.velmira-model-card:hover {
+    transform: translateY(-4px);
+    border-color: #737d87;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .3);
+}
+
+.velmira-model-card[hidden] {
+    display: none !important;
+}
+
+.velmira-model-card:focus-visible {
+    outline: 2px solid #e9ebed;
+    outline-offset: 4px;
+}
+
+/* CARD CONTENT */
+
+.velmira-model-info {
+    flex: 0 0 42%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.velmira-model-info > span:first-child {
+    color: #9299a1;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+.velmira-model-info h2 {
+    margin: 20px 0 12px;
+    color: #f3f3f3;
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: 400;
+    letter-spacing: .5px;
+}
+
+.velmira-model-info p {
+    margin: 0 0 30px;
+    color: #92979e;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.velmira-explore-link {
+    min-height: 45px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #555e67;
+    border-radius: 9px;
+    color: #f1f1f1;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    transition: .3s ease;
+}
+
+.velmira-model-card:hover .velmira-explore-link {
+    background: #e9ebed;
+    border-color: #e9ebed;
+    color: #090a0c;
+}
+
+/* CARD IMAGE */
+
+.velmira-model-image {
+    flex: 1;
+    min-width: 0;
+    min-height: 300px;
+    overflow: hidden;
+    background: #191d21;
+}
+
+.velmira-model-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .7s ease;
+}
+
+.velmira-model-card:hover .velmira-model-image img {
+    transform: scale(1.035);
+}
+
+/* EMPTY SEARCH */
+
+.velmira-no-results {
+    padding: 65px 15px;
+    color: #92979e;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+
+    .velmira-model-card {
+        min-height: 250px;
+    }
+
+    .velmira-model-info {
+        flex-basis: 43%;
+        padding: 28px;
+    }
+
+    .velmira-model-image {
+        min-height: 250px;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .velmira-hero {
+        min-height: 270px;
+        padding: 55px 15px;
+    }
+
+    .velmira-hero h1 {
+        letter-spacing: 4px;
+    }
+
+    .velmira-hero p {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .velmira-catalog-heading {
+        padding: 45px 0 30px;
+    }
+
+    .velmira-catalog-search {
+        height: 52px;
+        padding: 0 14px;
+    }
+
+    .velmira-search-label {
+        display: none;
+    }
+
+    .velmira-model-card {
+        flex-direction: column-reverse;
+        border-radius: 16px;
+    }
+
+    .velmira-model-image {
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .velmira-model-info {
+        flex: auto;
+        min-height: 220px;
+        padding: 25px;
+    }
+
+    .velmira-model-info h2 {
+        font-size: 27px;
+    }
+
+}

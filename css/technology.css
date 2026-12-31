@@ -1,0 +1,394 @@
+/* ==============================
+   TECHNOLOGY PAGE
+============================== */
+
+.technology-page {
+    width: 100%;
+    overflow: hidden;
+    background: #080808;
+    color: #ffffff;
+}
+
+
+/* ==============================
+   INTRODUCTION
+============================== */
+
+.technology-intro {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 110px 30px 75px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.section-label {
+    display: inline-block;
+    color: #b8a477;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.technology-intro h1 {
+    margin: 25px 0 22px;
+    color: #ffffff;
+    font-size: clamp(42px, 7vw, 82px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.1;
+}
+
+.technology-intro h1 span {
+    display: block;
+    margin-top: 10px;
+    color: #a99a78;
+    font-size: 0.52em;
+    font-weight: 500;
+    letter-spacing: 5px;
+}
+
+.technology-intro p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #999999;
+    font-size: 15px;
+    line-height: 2;
+}
+
+
+/* ==============================
+   MAIN IMAGE
+============================== */
+
+.technology-showcase {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0 35px;
+    box-sizing: border-box;
+}
+
+.showcase-image {
+    position: relative;
+    width: 100%;
+    height: 560px;
+    overflow: hidden;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    background: #111111;
+}
+
+.showcase-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.8s ease;
+}
+
+.showcase-image:hover img {
+    transform: scale(1.025);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.25) 35%,
+        transparent 75%
+    );
+    pointer-events: none;
+}
+
+.image-caption {
+    position: absolute;
+    left: 40px;
+    bottom: 35px;
+    z-index: 2;
+}
+
+.image-caption span {
+    color: #c5b48a;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.image-caption p {
+    margin: 10px 0 0;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+
+/* ==============================
+   CORE VALUES
+============================== */
+
+.technology-values {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 120px 35px;
+    box-sizing: border-box;
+}
+
+.values-heading {
+    max-width: 650px;
+    margin-bottom: 55px;
+}
+
+.values-heading h2 {
+    margin: 20px 0;
+    color: #ffffff;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.25;
+}
+
+.values-heading h2 span {
+    display: block;
+    color: #a99a78;
+}
+
+.values-heading > p {
+    max-width: 550px;
+    margin: 0;
+    color: #929292;
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* ==============================
+   VALUE CARDS
+============================== */
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.value-card {
+    position: relative;
+    min-height: 210px;
+    padding: 35px;
+    box-sizing: border-box;
+    background: #101010;
+    border: 1px solid #242424;
+    border-radius: 9px;
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.value-card:hover {
+    background: #141414;
+    border-color: #827653;
+    transform: translateY(-4px);
+}
+
+.value-number {
+    display: block;
+    margin-bottom: 25px;
+    color: #a99a78;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.value-card h3 {
+    margin: 0 0 15px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: 1.5px;
+}
+
+.value-card p {
+    max-width: 430px;
+    margin: 0;
+    color: #929292;
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* ==============================
+   PHILOSOPHY
+============================== */
+
+.technology-philosophy {
+    width: 100%;
+    padding: 95px 25px 105px;
+    box-sizing: border-box;
+    background: #101010;
+    border-top: 1px solid #222222;
+    text-align: center;
+}
+
+.technology-philosophy h2 {
+    max-width: 850px;
+    margin: 25px auto;
+    color: #ffffff;
+    font-size: clamp(30px, 5vw, 50px);
+    font-weight: 750;
+    letter-spacing: 1px;
+    line-height: 1.35;
+}
+
+.technology-philosophy h2 span {
+    display: block;
+    color: #a99a78;
+}
+
+.technology-philosophy > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #999999;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.philosophy-line {
+    width: 55px;
+    height: 1px;
+    margin: 45px auto 25px;
+    background: #a99a78;
+}
+
+.philosophy-signature {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: 6px;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+.site-footer {
+    width: 100%;
+    padding: 30px 15px;
+    box-sizing: border-box;
+    background: #050505;
+    border-top: 1px solid #222222;
+    text-align: center;
+}
+
+.site-footer h2 {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+    .technology-intro {
+        padding: 85px 22px 55px;
+    }
+
+    .technology-intro h1 {
+        font-size: 48px;
+    }
+
+    .technology-intro h1 span {
+        font-size: 0.48em;
+        letter-spacing: 3px;
+    }
+
+    .technology-showcase {
+        padding: 0 18px;
+    }
+
+    .showcase-image {
+        height: 380px;
+    }
+
+    .image-caption {
+        left: 25px;
+        bottom: 25px;
+    }
+
+    .image-caption p {
+        font-size: 19px;
+    }
+
+    .technology-values {
+        padding: 85px 20px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .value-card {
+        min-height: auto;
+        padding: 28px;
+    }
+
+    .technology-philosophy {
+        padding: 75px 22px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .technology-intro h1 {
+        font-size: 39px;
+    }
+
+    .technology-intro h1 span {
+        font-size: 0.45em;
+        letter-spacing: 2px;
+    }
+
+    .technology-intro p {
+        font-size: 13px;
+    }
+
+    .showcase-image {
+        height: 290px;
+    }
+
+    .image-caption {
+        left: 18px;
+        bottom: 20px;
+    }
+
+    .image-caption p {
+        font-size: 16px;
+    }
+
+    .values-heading h2 {
+        font-size: 32px;
+    }
+
+    .technology-philosophy h2 {
+        font-size: 29px;
+    }
+
+}

@@ -1,0 +1,465 @@
+
+/* =====================================
+   IYCO NEWS PAGE
+===================================== */
+
+.news-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #080808;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+
+/* =====================================
+   PAGE HERO
+===================================== */
+
+.news-hero {
+    width: 100%;
+    padding: 75px 20px 55px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.news-hero > span {
+    color: #b5a477;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 17px;
+}
+
+.news-hero h1 {
+    color: #ffffff;
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.news-hero p {
+    color: #888888;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    margin-top: 17px;
+}
+
+
+/* =====================================
+   NEWS SECTION
+===================================== */
+
+.news-section {
+    width: 100%;
+    padding: 10px 20px 100px;
+    box-sizing: border-box;
+}
+
+.news-list {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+
+/* =====================================
+   NEWS CARD
+===================================== */
+
+.news-card {
+    width: 100%;
+
+    background: linear-gradient(
+        145deg,
+        #191919,
+        #101010 70%
+    );
+
+    border: 1px solid #292929;
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.news-card:hover {
+    border-color: #555044;
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =====================================
+   CARD IMAGE
+===================================== */
+
+.news-card-image {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 8;
+
+    overflow: hidden;
+    background: #151515;
+}
+
+.news-card-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.7s ease;
+}
+
+.news-card:hover .news-card-image img {
+    transform: scale(1.035);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.55),
+        transparent 55%
+    );
+
+    pointer-events: none;
+}
+
+
+/* FEATURED TAG */
+
+.featured-tag {
+    position: absolute;
+    left: 25px;
+    bottom: 22px;
+
+    color: #ffffff;
+
+    background: rgba(12, 12, 12, 0.78);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+
+    padding: 9px 13px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* =====================================
+   CARD CONTENT
+===================================== */
+
+.news-card-content {
+    padding: 35px 45px 40px;
+    box-sizing: border-box;
+}
+
+
+/* META */
+
+.news-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 35px;
+}
+
+.news-category {
+    color: #c9b783;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    border: 1px solid #63583e;
+    border-radius: 5px;
+
+    padding: 8px 12px;
+}
+
+.news-date {
+    color: #777777;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =====================================
+   NEW YEAR TITLE
+===================================== */
+
+.new-year-title {
+    text-align: center;
+    padding: 10px 0 25px;
+}
+
+.new-year-small {
+    display: block;
+
+    color: #b6a477;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+
+    margin-bottom: 20px;
+}
+
+.new-year-title h2 {
+    color: #ffffff;
+
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 900;
+
+    line-height: 1.2;
+    letter-spacing: 2px;
+
+    margin: 0;
+}
+
+.new-year-title h2 span {
+    display: block;
+
+    font-size: clamp(58px, 8vw, 95px);
+    font-weight: 900;
+
+    letter-spacing: 9px;
+
+    margin-top: 5px;
+
+    background: linear-gradient(
+        110deg,
+        #a88a4d 0%,
+        #f7e6ad 35%,
+        #c7a45f 65%,
+        #8f703c 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(
+        0 5px 15px rgba(190, 155, 85, 0.12)
+    );
+}
+
+
+/* =====================================
+   MESSAGE
+===================================== */
+
+.news-card-content > h3 {
+    color: #ffffff;
+
+    text-align: center;
+
+    font-size: 21px;
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
+
+    margin: 15px 0 25px;
+}
+
+.news-card-content > p {
+    max-width: 700px;
+
+    color: #a4a4a4;
+
+    font-size: 13px;
+    line-height: 2.1;
+
+    text-align: center;
+
+    margin: 15px auto;
+}
+
+.news-card-content > .new-year-wish {
+    color: #e5d4a8;
+    font-weight: 500;
+
+    margin-top: 25px;
+}
+
+
+/* =====================================
+   CARD SIGNATURE
+===================================== */
+
+.news-card-signature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 35px;
+    padding-top: 25px;
+
+    border-top: 1px solid #292929;
+}
+
+.news-card-signature span {
+    color: #777777;
+
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.news-card-signature strong {
+    color: #d5c18d;
+
+    font-size: 24px;
+    font-weight: 800;
+
+    letter-spacing: 7px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.site-footer {
+    width: 100%;
+    padding: 30px 15px;
+
+    box-sizing: border-box;
+
+    background: #050505;
+    border-top: 1px solid #222222;
+
+    text-align: center;
+}
+
+.site-footer h2 {
+    color: #ffffff;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    margin: 0;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .news-hero {
+        padding: 60px 20px 40px;
+    }
+
+    .news-hero h1 {
+        letter-spacing: 2px;
+    }
+
+    .news-section {
+        padding: 10px 15px 70px;
+    }
+
+    .news-card {
+        border-radius: 16px;
+    }
+
+    .news-card-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .news-card-content {
+        padding: 25px 22px 30px;
+    }
+
+    .news-card-meta {
+        margin-bottom: 25px;
+    }
+
+    .news-card-content > h3 {
+        font-size: 18px;
+    }
+
+    .news-card-content > p {
+        font-size: 12px;
+    }
+
+    .new-year-title h2 {
+        font-size: 32px;
+    }
+
+    .new-year-title h2 span {
+        font-size: 65px;
+        letter-spacing: 6px;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .news-card-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .news-date {
+        font-size: 9px;
+    }
+
+    .featured-tag {
+        left: 15px;
+        bottom: 15px;
+    }
+
+    .news-card-content {
+        padding: 22px 17px 28px;
+    }
+
+    .new-year-title h2 {
+        font-size: 27px;
+    }
+
+    .new-year-title h2 span {
+        font-size: 55px;
+    }
+
+}

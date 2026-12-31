@@ -1,0 +1,1376 @@
+
+/* ==================================================
+   IYCO — VELTARA GX 3000i
+   PREMIUM VEHICLE CONFIGURATOR
+================================================== */
+
+/* BASE */
+
+.gx-page {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 100px;
+    overflow: hidden;
+    background: #08090b;
+    color: #f1f1f1;
+    font-family: inherit;
+}
+
+.gx-page *,
+.gx-page *::before,
+.gx-page *::after,
+.purchase-modal *,
+.purchase-modal *::before,
+.purchase-modal *::after {
+    box-sizing: border-box;
+}
+
+.gx-page button,
+.purchase-modal button,
+.purchase-modal input {
+    font-family: inherit;
+}
+
+.gx-page button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gx-page [hidden],
+.purchase-modal [hidden] {
+    display: none !important;
+}
+
+/* ==================================================
+   VEHICLE SHOWCASE
+================================================== */
+
+.gx-showcase {
+    width: 100%;
+    padding: 65px 5%;
+    background:
+        radial-gradient(
+            ellipse at 70% 30%,
+            #292e34 0%,
+            #171a1e 45%,
+            #08090b 100%
+        );
+    border-bottom: 1px solid #292d32;
+}
+
+.gx-heading {
+    width: 100%;
+    max-width: 1450px;
+    min-height: 125px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.gx-heading > div:first-child > span {
+    color: #929aa3;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.gx-heading h1 {
+    margin: 15px 0 10px;
+    color: #f4f4f4;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 400;
+    letter-spacing: -2px;
+}
+
+.gx-heading p {
+    margin: 0;
+    color: #858d96;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.gx-edition {
+    padding: 13px 18px;
+    border: 1px solid #454b53;
+    color: #b5bbc2;
+    font-size: 9px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* ==================================================
+   CONFIGURATOR LAYOUT
+================================================== */
+
+.gx-configurator {
+    width: 90%;
+    max-width: 1450px;
+    margin: 55px auto 0;
+}
+
+.config-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(380px, .95fr);
+    align-items: start;
+    gap: 35px;
+}
+
+.config-left {
+    min-width: 0;
+}
+
+/* ==================================================
+   VEHICLE IMAGE
+================================================== */
+
+.config-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #30363d 0%,
+            #171b20 60%,
+            #0b0d10 100%
+        );
+    border: 1px solid #292f35;
+    border-radius: 15px;
+}
+
+.config-image-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(180, 190, 200, .13),
+            transparent 65%
+        );
+}
+
+.config-visual > img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: opacity .25s ease, transform .5s ease;
+}
+
+.config-visual:hover > img {
+    transform: scale(1.025);
+}
+
+.config-image-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    min-height: 48px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, .85)
+    );
+}
+
+.config-image-caption span {
+    color: #e2e5e8;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* VEHICLE INFO */
+
+.config-vehicle-info {
+    margin: 20px 0 40px;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #292e34;
+}
+
+.config-vehicle-info > div > span {
+    color: #858d96;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.config-vehicle-info h2 {
+    margin: 9px 0 0;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.config-vehicle-info > strong {
+    color: #aeb5bd;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+/* ==================================================
+   TECHNICAL SPECIFICATIONS
+================================================== */
+
+.gx-specifications {
+    padding: 28px;
+    background: #101317;
+    border: 1px solid #292f35;
+    border-radius: 13px;
+}
+
+.gx-spec-heading > span {
+    color: #858d96;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+
+.gx-spec-heading h2 {
+    margin: 10px 0 24px;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.gx-spec-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #30353b;
+}
+
+.gx-tab {
+    min-height: 39px;
+    padding: 8px 5px;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    background: #15191e;
+    color: #929aa3;
+    font-size: 8px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.gx-tab:hover {
+    border-color: #929aa3;
+    color: #fff;
+}
+
+.gx-tab.active {
+    background: #e9ebed;
+    border-color: #e9ebed;
+    color: #101114;
+}
+
+.gx-panel {
+    display: none;
+    padding-top: 8px;
+}
+
+.gx-panel.active {
+    display: block;
+}
+
+.gx-data {
+    min-height: 48px;
+    padding: 13px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #252a30;
+}
+
+.gx-data:last-child {
+    border-bottom: none;
+}
+
+.gx-data span {
+    color: #89919a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.gx-data strong {
+    color: #e8eaed;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: right;
+}
+
+/* ==================================================
+   CONFIGURATION PANEL
+================================================== */
+
+.config-panel {
+    min-width: 0;
+    padding: 30px;
+    background: #101317;
+    border: 1px solid #292f35;
+    border-radius: 15px;
+}
+
+.config-panel-heading {
+    padding-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    border-bottom: 1px solid #30353b;
+}
+
+.config-panel-heading > div:first-child > span {
+    color: #858d96;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+
+.config-panel-heading h2 {
+    margin: 12px 0 8px;
+    font-size: 29px;
+    font-weight: 400;
+}
+
+.config-panel-heading p {
+    margin: 0;
+    color: #9299a1;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.config-panel-number {
+    padding: 9px 11px;
+    border: 1px solid #383e46;
+    color: #aeb5bd;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+/* ==================================================
+   CONFIGURATION SECTIONS
+================================================== */
+
+.config-section {
+    padding: 26px 0;
+    border-bottom: 1px solid #292e34;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-title > div > span {
+    color: #858d96;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.section-title h3 {
+    margin: 8px 0 0;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.section-title > strong {
+    color: #e5e8eb;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.section-description {
+    margin: 16px 0 0;
+    color: #89919a;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* ==================================================
+   EXTERIOR COLORS
+================================================== */
+
+.color-grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.color-choice {
+    min-width: 0;
+    min-height: 75px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 11px;
+    text-align: left;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    background: #15191e;
+    color: #eee;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.color-choice:hover {
+    border-color: #858e98;
+    background: #1b2026;
+}
+
+.color-choice.active {
+    border-color: #d5dbe1;
+    background: #1c2127;
+    box-shadow: inset 0 0 0 1px #d5dbe1;
+}
+
+.color-preview {
+    width: 32px;
+    height: 32px;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: block;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+
+.color-choice strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.color-choice small {
+    margin-top: 4px;
+    color: #8b939c;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+}
+
+/* ==================================================
+   WHEEL DESIGN
+================================================== */
+
+.wheel-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.wheel-choice {
+    width: 100%;
+    min-height: 68px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    background: #15191e;
+    color: #f1f1f1;
+    text-align: left;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.wheel-choice:hover {
+    border-color: #858e98;
+    background: #1b2026;
+}
+
+.wheel-choice.active {
+    border-color: #d5dbe1;
+    background: #1b2026;
+    box-shadow: inset 0 0 0 1px #d5dbe1;
+}
+
+.wheel-symbol {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #4b535d;
+    border-radius: 50%;
+    color: #b9c0c8;
+    font-size: 9px;
+}
+
+.wheel-details {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.wheel-details strong {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.wheel-details small {
+    color: #89919a;
+    font-size: 9px;
+}
+
+.wheel-price {
+    color: #e5e8eb;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* ==================================================
+   ADDITIONAL EQUIPMENT
+================================================== */
+
+.option-list {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.option-item {
+    min-height: 66px;
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20px auto;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #292e34;
+    cursor: pointer;
+}
+
+.option-item:last-child {
+    border-bottom: none;
+}
+
+.option-item > span {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.option-item > span strong {
+    color: #e5e8eb;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.option-item > span small {
+    color: #858d96;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.option-item input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #e9ebed;
+    cursor: pointer;
+}
+
+.option-item > b {
+    color: #c3c9cf;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ==================================================
+   PRICE SUMMARY
+================================================== */
+
+.price-summary {
+    margin-top: 28px;
+    padding: 23px;
+    background: #171b20;
+    border: 1px solid #343a42;
+    border-radius: 11px;
+}
+
+.summary-heading > span {
+    color: #858d96;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.summary-heading h3 {
+    margin: 10px 0 20px;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.summary-row {
+    min-height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #30353b;
+}
+
+.summary-row span {
+    color: #9299a1;
+    font-size: 10px;
+}
+
+.summary-row strong {
+    max-width: 65%;
+    color: #e4e7ea;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.summary-total {
+    margin-top: 22px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #555d66;
+}
+
+.summary-total span {
+    color: #c0c6cd;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.summary-total strong {
+    color: #fff;
+    font-size: clamp(21px, 3vw, 29px);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.price-note {
+    margin: 14px 0 0;
+    color: #7f8790;
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+/* ==================================================
+   BUY BUTTON
+================================================== */
+
+.buy-section {
+    margin-top: 26px;
+}
+
+.buy-button {
+    width: 100%;
+    min-height: 59px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #f1f1f1;
+    border-radius: 6px;
+    background: #f1f1f1;
+    color: #090a0c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.buy-button:hover {
+    background: #cbd0d5;
+    border-color: #cbd0d5;
+}
+
+.buy-arrow {
+    font-size: 23px;
+    transition: transform .25s ease;
+}
+
+.buy-button:hover .buy-arrow {
+    transform: translateX(5px);
+}
+
+.buy-section > p {
+    margin: 13px 0 0;
+    color: #818992;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* ==================================================
+   PURCHASE MODAL
+================================================== */
+
+.purchase-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.purchase-modal.active {
+    display: flex;
+}
+
+.purchase-box {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 36px;
+    background: #101317;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 13px;
+    color: #f2f2f2;
+    box-shadow: 0 30px 100px rgba(0,0,0,.55);
+    scrollbar-color: #555d66 #101317;
+    scrollbar-width: thin;
+}
+
+.purchase-close {
+    position: absolute;
+    top: 14px;
+    right: 17px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: #aaa;
+    font-size: 28px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.purchase-close:hover {
+    border-color: #555d66;
+    color: #fff;
+    background: #20242a;
+}
+
+.purchase-heading {
+    padding-right: 30px;
+}
+
+.purchase-heading > span,
+.invoice-heading > div:first-child > span {
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.purchase-heading h2 {
+    margin: 12px 0;
+    font-size: 28px;
+    font-weight: 400;
+}
+
+.purchase-heading p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==================================================
+   CUSTOMER FORM
+================================================== */
+
+.purchase-form {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.purchase-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.purchase-field.full {
+    grid-column: 1 / -1;
+}
+
+.purchase-field label {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.purchase-field input {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid #333941;
+    border-radius: 5px;
+    outline: none;
+    background: #191d22;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .25s ease;
+}
+
+.purchase-field input::placeholder {
+    color: #69717a;
+}
+
+.purchase-field input:focus {
+    border-color: #b0b8c0;
+}
+
+.purchase-field input:invalid:not(:placeholder-shown) {
+    border-color: #a56d6d;
+}
+
+.purchase-submit {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 55px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    border-radius: 5px;
+    background: #f2f2f2;
+    color: #090a0c;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.purchase-submit:hover {
+    background: #d5d5d5;
+}
+
+.purchase-status {
+    grid-column: 1 / -1;
+    min-height: 20px;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   INVOICE
+================================================== */
+
+.invoice-card {
+    margin: 28px 0;
+    padding: 25px;
+    background: #171b20;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 8px;
+}
+
+.invoice-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.invoice-heading h3 {
+    margin: 8px 0 0;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.invoice-number {
+    color: #888;
+    font-size: 10px;
+    text-align: right;
+}
+
+.invoice-number strong {
+    display: block;
+    margin-top: 6px;
+    color: #fff;
+    font-size: 12px;
+}
+
+.invoice-section-title {
+    margin: 22px 0 8px;
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.invoice-row {
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    font-size: 12px;
+}
+
+.invoice-row span {
+    color: #999;
+    flex: 0 0 auto;
+}
+
+.invoice-row strong {
+    min-width: 0;
+    max-width: 65%;
+    color: #f1f1f1;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.invoice-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: rgba(255,255,255,.15);
+}
+
+.invoice-total {
+    margin-top: 20px;
+    padding-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.invoice-total strong {
+    color: #fff;
+    font-size: 22px;
+    white-space: nowrap;
+}
+
+.invoice-note {
+    margin-top: 18px;
+    color: #858d96;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* ==================================================
+   INVOICE ACTIONS
+================================================== */
+
+.invoice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.invoice-action-button {
+    flex: 1;
+    min-width: 150px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 5px;
+    background: #1b2026;
+    color: #fff;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.invoice-action-button:hover {
+    background: #30363d;
+    border-color: #888;
+}
+
+.invoice-action-button.primary {
+    background: #f2f2f2;
+    color: #090a0c;
+    border-color: #f2f2f2;
+}
+
+.invoice-action-button.primary:hover {
+    background: #d5d5d5;
+}
+
+.invoice-action-status {
+    width: 100%;
+    color: #aaa;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ==================================================
+   RESPONSIVE — TABLET
+================================================== */
+
+@media (max-width: 1050px) {
+
+    .gx-configurator {
+        width: 92%;
+    }
+
+    .config-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .config-left {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .config-panel {
+        width: 100%;
+    }
+
+}
+
+/* ==================================================
+   RESPONSIVE — MOBILE
+================================================== */
+
+@media (max-width: 600px) {
+
+    .gx-showcase {
+        padding: 45px 6%;
+    }
+
+    .gx-heading {
+        min-height: 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .gx-heading h1 {
+        font-size: 42px;
+        letter-spacing: -1px;
+    }
+
+    .gx-heading p {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .gx-edition {
+        font-size: 8px;
+    }
+
+    .gx-configurator {
+        width: 92%;
+        margin-top: 30px;
+    }
+
+    .config-layout {
+        gap: 22px;
+    }
+
+    .config-visual {
+        aspect-ratio: 4 / 3;
+        border-radius: 10px;
+    }
+
+    .config-image-caption {
+        padding: 0 12px;
+    }
+
+    .config-image-caption span {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .config-vehicle-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .gx-specifications {
+        padding: 20px 15px;
+    }
+
+    .gx-spec-tabs {
+        gap: 5px;
+    }
+
+    .gx-tab {
+        font-size: 7px;
+        letter-spacing: .5px;
+    }
+
+    .gx-data {
+        align-items: flex-start;
+    }
+
+    .gx-data span {
+        font-size: 8px;
+    }
+
+    .gx-data strong {
+        max-width: 55%;
+        font-size: 9px;
+    }
+
+    .config-panel {
+        padding: 20px 15px;
+        border-radius: 10px;
+    }
+
+    .config-panel-heading h2 {
+        font-size: 24px;
+    }
+
+    .config-panel-heading p {
+        font-size: 9px;
+    }
+
+    .config-panel-number {
+        font-size: 8px;
+    }
+
+    .color-grid {
+        gap: 7px;
+    }
+
+    .color-choice {
+        padding: 9px;
+        grid-template-columns: 27px minmax(0, 1fr);
+        column-gap: 7px;
+    }
+
+    .color-preview {
+        width: 25px;
+        height: 25px;
+    }
+
+    .color-choice strong {
+        font-size: 9px;
+    }
+
+    .color-choice small {
+        font-size: 6px;
+    }
+
+    .price-summary {
+        padding: 18px 13px;
+    }
+
+    .summary-total strong {
+        font-size: 22px;
+    }
+
+    /* MODAL */
+
+    .purchase-modal {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .purchase-box {
+        max-height: 94vh;
+        padding: 27px 17px;
+        border-radius: 10px;
+    }
+
+    .purchase-heading h2 {
+        font-size: 23px;
+    }
+
+    .purchase-heading p {
+        font-size: 11px;
+    }
+
+    .purchase-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .purchase-field.full,
+    .purchase-submit,
+    .purchase-status {
+        grid-column: auto;
+    }
+
+    .invoice-card {
+        padding: 17px 12px;
+    }
+
+    .invoice-heading {
+        flex-direction: column;
+    }
+
+    .invoice-number {
+        text-align: left;
+    }
+
+    .invoice-row {
+        font-size: 10px;
+        gap: 8px;
+    }
+
+    .invoice-total strong {
+        font-size: 19px;
+    }
+
+    .invoice-actions {
+        flex-direction: column;
+    }
+
+    .invoice-action-button {
+        width: 100%;
+    }
+
+}
+
+/* ==================================================
+   RESPONSIVE — SMALL MOBILE
+================================================== */
+
+@media (max-width: 380px) {
+
+    .gx-heading h1 {
+        font-size: 35px;
+    }
+
+    .config-panel-heading {
+        flex-direction: column;
+    }
+
+    .color-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wheel-choice {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .wheel-details strong {
+        font-size: 9px;
+    }
+
+    .wheel-price {
+        font-size: 9px;
+    }
+
+    .summary-row span,
+    .summary-row strong {
+        font-size: 9px;
+    }
+
+}
+
+/* ==================================================
+   PRINT — INVOICE ONLY
+================================================== */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    html,
+    body {
+        background: #fff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #invoiceCard,
+    #invoiceCard * {
+        visibility: visible !important;
+    }
+
+    #invoiceCard {
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 25px !important;
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #ddd !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    #invoiceCard .invoice-heading span,
+    #invoiceCard .invoice-number,
+    #invoiceCard .invoice-row span,
+    #invoiceCard .invoice-section-title,
+    #invoiceCard .invoice-note {
+        color: #555 !important;
+    }
+
+    #invoiceCard .invoice-heading h3,
+    #invoiceCard .invoice-number strong,
+    #invoiceCard .invoice-row strong,
+    #invoiceCard .invoice-total strong {
+        color: #111 !important;
+    }
+
+    #invoiceCard .invoice-row {
+        border-bottom: 1px solid #ddd !important;
+    }
+
+    #invoiceCard .invoice-divider {
+        background: #ddd !important;
+    }
+
+    #invoiceCard .invoice-total {
+        border-top: 1px solid #999 !important;
+    }
+
+}

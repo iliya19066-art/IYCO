@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IYCO | VELMIRA</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/velmira-buy.css">
+</head>
+
+<body>
+
+    <main class="velmira-buy-page">
+
+        <!-- HERO -->
+
+        <section class="velmira-hero">
+
+            <span class="eyebrow">
+                IYCO AUTOMOTIVE COLLECTION
+            </span>
+
+            <h1>VELMIRA</h1>
+
+            <p>
+                ENGINEERED FOR DISTINCTION
+            </p>
+
+        </section>
+
+        <!-- CATALOG -->
+
+        <section class="velmira-catalog">
+
+            <div class="velmira-catalog-heading">
+
+                <span>
+                    EXPLORE THE COLLECTION
+                </span>
+
+                <h2>
+                    Choose Your VELMIRA
+                </h2>
+
+                <p>
+                    Discover the model that defines your journey.
+                </p>
+
+            </div>
+
+            <!-- SEARCH -->
+
+            <div class="velmira-catalog-search">
+
+                <span class="velmira-search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="velmiraModelSearch"
+                    placeholder="Search VELMIRA models..."
+                    autocomplete="off"
+                >
+
+                <span class="velmira-search-label">
+                    SEARCH
+                </span>
+
+            </div>
+
+            <div
+                class="velmira-search-count"
+                id="velmiraSearchCount"
+            >
+                2 MODELS AVAILABLE
+            </div>
+
+            <!-- MODEL LIST -->
+
+            <div
+                class="velmira-model-list"
+                id="velmiraModelList"
+            >
+
+                <!-- VELMIRA GL -->
+
+                <a
+                    class="velmira-model-card"
+                    href="velmira-gl-buy.html"
+                    data-search="velmira gl luxury executive sedan"
+                >
+
+                    <div class="velmira-model-info">
+
+                        <span>
+                            01 / EXECUTIVE SEDAN
+                        </span>
+
+                        <h2>
+                            VELMIRA GL
+                        </h2>
+
+                        <p>
+                            Refined comfort. Timeless elegance.
+                        </p>
+
+                        <span class="velmira-explore-link">
+                            EXPLORE MODEL ↗
+                        </span>
+
+                    </div>
+
+                    <div class="velmira-model-image">
+
+                        <img
+                            src="../.images/1798715463787.jpg"
+                            alt="IYCO VELMIRA GL"
+                        >
+
+                    </div>
+
+                </a>
+
+                <!-- VELMIRA GLX -->
+
+                <a
+                    class="velmira-model-card"
+                    href="velmira-glx-buy.html"
+                    data-search="velmira glx premium luxury executive sedan"
+                >
+
+                    <div class="velmira-model-info">
+
+                        <span>
+                            02 / PREMIUM EXECUTIVE
+                        </span>
+
+                        <h2>
+                            VELMIRA GLX
+                        </h2>
+
+                        <p>
+                            Premium sophistication. Elevated comfort.
+                        </p>
+
+                        <span class="velmira-explore-link">
+                            EXPLORE MODEL ↗
+                        </span>
+
+                    </div>
+
+                    <div class="velmira-model-image">
+
+                        <img
+                            src="../.images/1798714552561.jpg"
+                            alt="IYCO VELMIRA GLX"
+                        >
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- NO RESULTS -->
+
+            <div
+                class="velmira-no-results"
+                id="velmiraNoResults"
+                hidden
+            >
+                NO MATCHING MODELS FOUND
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SEARCH SCRIPT -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const searchInput =
+                document.getElementById("velmiraModelSearch");
+
+            const cards =
+                document.querySelectorAll(".velmira-model-card");
+
+            const noResults =
+                document.getElementById("velmiraNoResults");
+
+            const searchCount =
+                document.getElementById("velmiraSearchCount");
+
+
+            function searchModels() {
+
+                const query =
+                    searchInput.value.trim().toLowerCase();
+
+                let visibleCount = 0;
+
+                cards.forEach(function (card) {
+
+                    const searchableText =
+                        (
+                            card.dataset.search +
+                            " " +
+                            card.textContent
+                        ).toLowerCase();
+
+                    const matches =
+                        searchableText.includes(query);
+
+                    card.hidden = !matches;
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+
+                });
+
+                noResults.hidden = visibleCount !== 0;
+
+                searchCount.textContent =
+                    visibleCount +
+                    (
+                        visibleCount === 1
+                            ? " MODEL AVAILABLE"
+                            : " MODELS AVAILABLE"
+                    );
+
+            }
+
+            searchInput.addEventListener(
+                "input",
+                searchModels
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>

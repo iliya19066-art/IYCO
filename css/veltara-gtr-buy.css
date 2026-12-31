@@ -1,0 +1,1339 @@
+/* =========================================================
+   IYCO — VELTARA GTR 3500
+   PREMIUM PERFORMANCE CONFIGURATOR
+   VERSION 1.0
+========================================================= */
+
+/* 01 — BASE */
+
+.gtr-page {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 100px;
+    overflow: hidden;
+    background: #080a0d;
+    color: #f1f3f5;
+    font-family: inherit;
+}
+
+.gtr-page *,
+.gtr-page *::before,
+.gtr-page *::after,
+.gtr-modal *,
+.gtr-modal *::before,
+.gtr-modal *::after {
+    box-sizing: border-box;
+}
+
+.gtr-page button,
+.gtr-modal button,
+.gtr-modal input {
+    font-family: inherit;
+}
+
+.gtr-page button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gtr-page [hidden],
+.gtr-modal [hidden] {
+    display: none !important;
+}
+
+/* 02 — HERO */
+
+.gtr-showcase {
+    width: 100%;
+    padding: 70px 5%;
+    background:
+        radial-gradient(
+            ellipse at 75% 35%,
+            rgba(72, 83, 75, .23),
+            transparent 45%
+        ),
+        linear-gradient(
+            120deg,
+            #151916,
+            #0b0e0c 55%,
+            #080a0d
+        );
+    border-bottom: 1px solid #303a34;
+}
+
+.gtr-heading {
+    width: 100%;
+    max-width: 1450px;
+    min-height: 125px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.gtr-heading > div:first-child > span {
+    color: #9aa99d;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.gtr-heading h1 {
+    margin: 15px 0 10px;
+    color: #f5f7f5;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 400;
+    letter-spacing: -2px;
+}
+
+.gtr-heading p {
+    margin: 0;
+    color: #9ba79e;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.gtr-edition {
+    padding: 14px 20px;
+    border: 1px solid #526458;
+    background: rgba(42, 58, 46, .2);
+    color: #c8d5cb;
+    font-size: 9px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* 03 — MAIN LAYOUT */
+
+.gtr-configurator {
+    width: 90%;
+    max-width: 1450px;
+    margin: 55px auto 0;
+}
+
+.gtr-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(380px, .95fr);
+    align-items: start;
+    gap: 35px;
+}
+
+.gtr-left {
+    min-width: 0;
+}
+
+/* 04 — VEHICLE IMAGE */
+
+.gtr-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #354239,
+            #172019 55%,
+            #090d0b
+        );
+    border: 1px solid #35453a;
+    border-radius: 15px;
+}
+
+.gtr-image-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(145, 174, 143, .13),
+            transparent 68%
+        );
+}
+
+.gtr-visual > img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: opacity .3s ease, transform .5s ease;
+}
+
+.gtr-visual:hover > img {
+    transform: scale(1.025);
+}
+
+.gtr-image-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    min-height: 50px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, .88)
+    );
+}
+
+.gtr-image-caption span {
+    color: #e0e7e1;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* 05 — VEHICLE INFORMATION */
+
+.gtr-vehicle-info {
+    margin: 20px 0 40px;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #303a33;
+}
+
+.gtr-vehicle-info > div > span {
+    color: #91a094;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.gtr-vehicle-info h2 {
+    margin: 9px 0 0;
+    color: #f0f3f0;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.gtr-vehicle-info > strong {
+    color: #b7c5b9;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+/* 06 — SPECIFICATIONS */
+
+.gtr-specifications {
+    padding: 28px;
+    background: linear-gradient(145deg, #151b17, #0e1310);
+    border: 1px solid #303d33;
+    border-radius: 13px;
+}
+
+.gtr-spec-heading > span {
+    color: #96a596;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+
+.gtr-spec-heading h2 {
+    margin: 10px 0 24px;
+    color: #f0f3f0;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.gtr-spec-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #354137;
+}
+
+.gtr-tab {
+    min-height: 39px;
+    padding: 8px 5px;
+    border: 1px solid #3b493e;
+    border-radius: 5px;
+    background: #18201a;
+    color: #a2afa4;
+    font-size: 8px;
+    letter-spacing: .7px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.gtr-tab:hover {
+    border-color: #a0b49f;
+    color: #fff;
+}
+
+.gtr-tab.active {
+    background: #dce6dd;
+    border-color: #dce6dd;
+    color: #101810;
+}
+
+.gtr-panel {
+    display: none;
+    padding-top: 8px;
+}
+
+.gtr-panel.active {
+    display: block;
+}
+
+.gtr-data {
+    min-height: 48px;
+    padding: 13px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #29342c;
+}
+
+.gtr-data:last-child {
+    border-bottom: none;
+}
+
+.gtr-data span {
+    color: #9aa69c;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.gtr-data strong {
+    max-width: 65%;
+    color: #e5ebe6;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: right;
+}
+
+/* 07 — CONFIGURATION PANEL */
+
+.gtr-panel-box {
+    min-width: 0;
+    padding: 30px;
+    background: linear-gradient(145deg, #151b17, #0d120f);
+    border: 1px solid #303d33;
+    border-radius: 15px;
+}
+
+.gtr-panel-heading {
+    padding-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    border-bottom: 1px solid #354137;
+}
+
+.gtr-panel-heading > div:first-child > span {
+    color: #96a596;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+
+.gtr-panel-heading h2 {
+    margin: 12px 0 8px;
+    color: #f1f4f1;
+    font-size: 29px;
+    font-weight: 400;
+}
+
+.gtr-panel-heading p {
+    margin: 0;
+    color: #a1ada3;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.gtr-panel-number {
+    padding: 9px 11px;
+    border: 1px solid #506354;
+    background: rgba(45, 65, 48, .18);
+    color: #c0d0c1;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+/* 08 — SECTIONS */
+
+.gtr-section {
+    padding: 26px 0;
+    border-bottom: 1px solid #303a33;
+}
+
+.gtr-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.gtr-section-title > div > span {
+    color: #9aa79b;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.gtr-section-title h3 {
+    margin: 8px 0 0;
+    color: #f0f3f0;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.gtr-section-title > strong {
+    color: #e0e9e1;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.gtr-section-description {
+    margin: 16px 0 0;
+    color: #9ba79d;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* 09 — COLOR OPTIONS */
+
+.gtr-color-grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.gtr-color-choice {
+    min-width: 0;
+    min-height: 75px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 11px;
+    text-align: left;
+    border: 1px solid #3a483d;
+    border-radius: 8px;
+    background: #18201a;
+    color: #eee;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.gtr-color-choice:hover {
+    border-color: #9aaf9b;
+    background: #202b22;
+}
+
+.gtr-color-choice.active {
+    border-color: #c0d3c0;
+    background: #202c22;
+    box-shadow: inset 0 0 0 1px #c0d3c0;
+}
+
+.gtr-color-preview {
+    width: 32px;
+    height: 32px;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: block;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+
+.gtr-color-choice strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #e9eee9;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.gtr-color-choice small {
+    margin-top: 4px;
+    color: #9aa69b;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* 10 — WHEELS */
+
+.gtr-wheel-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.gtr-wheel-choice {
+    width: 100%;
+    min-height: 68px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid #3a483d;
+    border-radius: 8px;
+    background: #18201a;
+    color: #f1f1f1;
+    text-align: left;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.gtr-wheel-choice:hover {
+    border-color: #9aaf9b;
+    background: #202b22;
+}
+
+.gtr-wheel-choice.active {
+    border-color: #c0d3c0;
+    background: #202c22;
+    box-shadow: inset 0 0 0 1px #c0d3c0;
+}
+
+.gtr-wheel-symbol {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #657968;
+    border-radius: 50%;
+    color: #c9d8ca;
+    font-size: 9px;
+}
+
+.gtr-wheel-details {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gtr-wheel-details strong {
+    color: #e9eee9;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.gtr-wheel-details small {
+    color: #a0aca1;
+    font-size: 9px;
+}
+
+.gtr-wheel-price {
+    color: #e1e8e1;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* 11 — PACKAGES */
+
+.gtr-package-list {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.gtr-package-item {
+    min-height: 90px;
+    padding: 15px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20px auto;
+    align-items: start;
+    gap: 12px;
+    border-bottom: 1px solid #303a33;
+    cursor: pointer;
+}
+
+.gtr-package-item:last-child {
+    border-bottom: none;
+}
+
+.gtr-package-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.gtr-package-info strong {
+    color: #e5ebe6;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.gtr-package-info small {
+    color: #a0aca1;
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+.gtr-package-item input {
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: #dce6dd;
+    cursor: pointer;
+}
+
+.gtr-package-price {
+    color: #d6e1d7;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* 12 — PRICE SUMMARY */
+
+.gtr-price-summary {
+    margin-top: 28px;
+    padding: 23px;
+    background: linear-gradient(145deg, #202b22, #151d17);
+    border: 1px solid #4b5e4d;
+    border-radius: 11px;
+}
+
+.gtr-summary-heading > span {
+    color: #a4b3a5;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.gtr-summary-heading h3 {
+    margin: 10px 0 20px;
+    color: #f1f4f1;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.gtr-summary-row {
+    min-height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #3c4a3e;
+}
+
+.gtr-summary-row span {
+    color: #b0bcb1;
+    font-size: 10px;
+}
+
+.gtr-summary-row strong {
+    max-width: 65%;
+    color: #e4eae4;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.gtr-summary-total {
+    margin-top: 22px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #718373;
+}
+
+.gtr-summary-total span {
+    color: #d0d9d0;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.gtr-summary-total strong {
+    color: #fff;
+    font-size: clamp(21px, 3vw, 29px);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.gtr-price-note {
+    margin: 14px 0 0;
+    color: #a1ada2;
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+/* 13 — BUY BUTTON */
+
+.gtr-buy-section {
+    margin-top: 26px;
+}
+
+.gtr-buy-button {
+    width: 100%;
+    min-height: 59px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #e8eee8;
+    border-radius: 6px;
+    background: #e8eee8;
+    color: #0b120c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.gtr-buy-button:hover {
+    background: #c1d1c2;
+    border-color: #c1d1c2;
+}
+
+.gtr-buy-arrow {
+    font-size: 23px;
+    transition: transform .25s ease;
+}
+
+.gtr-buy-button:hover .gtr-buy-arrow {
+    transform: translateX(5px);
+}
+
+.gtr-buy-section > p {
+    margin: 13px 0 0;
+    color: #9ba79c;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* 14 — PURCHASE MODAL */
+
+.gtr-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.gtr-modal.active {
+    display: flex;
+}
+
+.gtr-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 36px;
+    background: #111a13;
+    border: 1px solid rgba(169, 197, 170, .22);
+    border-radius: 13px;
+    color: #f2f2f2;
+    box-shadow: 0 30px 100px rgba(0,0,0,.55);
+    scrollbar-color: #617663 #111a13;
+    scrollbar-width: thin;
+}
+
+.gtr-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 17px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: #b6c2b7;
+    font-size: 28px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.gtr-modal-close:hover {
+    border-color: #617663;
+    color: #fff;
+    background: #253328;
+}
+
+.gtr-modal-heading {
+    padding-right: 30px;
+}
+
+.gtr-modal-heading > span {
+    color: #a5b6a6;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.gtr-modal-heading h2 {
+    margin: 12px 0;
+    color: #f3f6f3;
+    font-size: 28px;
+    font-weight: 400;
+}
+
+.gtr-modal-heading p {
+    color: #aab7ab;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 15 — CUSTOMER FORM */
+
+.gtr-form {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.gtr-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.gtr-field.full {
+    grid-column: 1 / -1;
+}
+
+.gtr-field label {
+    color: #b4c0b5;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.gtr-field input {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid #405044;
+    border-radius: 5px;
+    outline: none;
+    background: #1a261c;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.gtr-field input::placeholder {
+    color: #829184;
+}
+
+.gtr-field input:focus {
+    border-color: #a8c0a9;
+}
+
+.gtr-submit {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 55px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    border-radius: 5px;
+    background: #e8eee8;
+    color: #0b120c;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+}
+
+.gtr-submit:hover {
+    background: #c1d1c2;
+}
+
+.gtr-purchase-status {
+    grid-column: 1 / -1;
+    min-height: 20px;
+    color: #b4c0b5;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* 16 — INVOICE */
+
+.gtr-invoice {
+    margin: 28px 0;
+    padding: 25px;
+    background: #1a271c;
+    border: 1px solid rgba(169, 197, 170, .18);
+    border-radius: 8px;
+}
+
+.gtr-invoice-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.gtr-invoice-heading span {
+    color: #aab9ab;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.gtr-invoice-heading h3 {
+    margin: 8px 0 0;
+    color: #f0f4f0;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.gtr-invoice-number {
+    color: #aab9ab;
+    font-size: 10px;
+    text-align: right;
+}
+
+.gtr-invoice-number strong {
+    display: block;
+    margin-top: 6px;
+    color: #fff;
+    font-size: 12px;
+}
+
+.gtr-invoice-section-title {
+    margin: 22px 0 8px;
+    color: #b5c2b6;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.gtr-invoice-row {
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    font-size: 12px;
+}
+
+.gtr-invoice-row span {
+    color: #b0bcb1;
+    flex: 0 0 auto;
+}
+
+.gtr-invoice-row strong {
+    min-width: 0;
+    max-width: 65%;
+    color: #f1f4f1;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.gtr-invoice-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: rgba(255,255,255,.15);
+}
+
+.gtr-invoice-total {
+    margin-top: 20px;
+    padding-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.gtr-invoice-total strong {
+    color: #fff;
+    font-size: 22px;
+    white-space: nowrap;
+}
+
+.gtr-invoice-note {
+    margin-top: 18px;
+    color: #aab7ab;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* 17 — INVOICE ACTIONS */
+
+.gtr-invoice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.gtr-action-button {
+    flex: 1;
+    min-width: 150px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid rgba(169,197,170,.25);
+    border-radius: 5px;
+    background: #202e22;
+    color: #fff;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.gtr-action-button:hover {
+    background: #304633;
+    border-color: #a5bca6;
+}
+
+.gtr-action-button.primary {
+    background: #e8eee8;
+    color: #0b120c;
+    border-color: #e8eee8;
+}
+
+.gtr-action-button.primary:hover {
+    background: #c1d1c2;
+}
+
+.gtr-action-status {
+    width: 100%;
+    color: #b4c0b5;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* 18 — TABLET */
+
+@media (max-width: 1050px) {
+    .gtr-configurator {
+        width: 92%;
+    }
+
+    .gtr-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .gtr-panel-box {
+        width: 100%;
+    }
+}
+
+/* 19 — MOBILE */
+
+@media (max-width: 600px) {
+    .gtr-showcase {
+        padding: 45px 6%;
+    }
+
+    .gtr-heading {
+        min-height: 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .gtr-heading h1 {
+        font-size: 42px;
+        letter-spacing: -1px;
+    }
+
+    .gtr-heading p {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .gtr-edition {
+        font-size: 8px;
+    }
+
+    .gtr-configurator {
+        width: 92%;
+        margin-top: 30px;
+    }
+
+    .gtr-layout {
+        gap: 22px;
+    }
+
+    .gtr-visual {
+        aspect-ratio: 4 / 3;
+        border-radius: 10px;
+    }
+
+    .gtr-image-caption {
+        padding: 0 12px;
+    }
+
+    .gtr-image-caption span {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .gtr-vehicle-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .gtr-specifications {
+        padding: 20px 15px;
+    }
+
+    .gtr-spec-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .gtr-tab {
+        font-size: 7px;
+    }
+
+    .gtr-data {
+        align-items: flex-start;
+    }
+
+    .gtr-data span {
+        font-size: 8px;
+    }
+
+    .gtr-data strong {
+        max-width: 58%;
+        font-size: 9px;
+    }
+
+    .gtr-panel-box {
+        padding: 20px 15px;
+        border-radius: 10px;
+    }
+
+    .gtr-panel-heading h2 {
+        font-size: 24px;
+    }
+
+    .gtr-panel-heading p {
+        font-size: 9px;
+    }
+
+    .gtr-panel-number {
+        font-size: 8px;
+    }
+
+    .gtr-color-grid {
+        gap: 7px;
+    }
+
+    .gtr-color-choice {
+        padding: 9px;
+        grid-template-columns: 27px minmax(0, 1fr);
+        column-gap: 7px;
+    }
+
+    .gtr-color-preview {
+        width: 25px;
+        height: 25px;
+    }
+
+    .gtr-color-choice strong {
+        font-size: 9px;
+    }
+
+    .gtr-color-choice small {
+        font-size: 7px;
+    }
+
+    .gtr-price-summary {
+        padding: 18px 13px;
+    }
+
+    .gtr-summary-total strong {
+        font-size: 22px;
+    }
+
+    .gtr-modal {
+        padding: 10px;
+    }
+
+    .gtr-modal-box {
+        max-height: 94vh;
+        padding: 27px 17px;
+        border-radius: 10px;
+    }
+
+    .gtr-modal-heading h2 {
+        font-size: 23px;
+    }
+
+    .gtr-modal-heading p {
+        font-size: 11px;
+    }
+
+    .gtr-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gtr-field.full,
+    .gtr-submit,
+    .gtr-purchase-status {
+        grid-column: auto;
+    }
+
+    .gtr-invoice {
+        padding: 17px 12px;
+    }
+
+    .gtr-invoice-heading {
+        flex-direction: column;
+    }
+
+    .gtr-invoice-number {
+        text-align: left;
+    }
+
+    .gtr-invoice-row {
+        font-size: 10px;
+        gap: 8px;
+    }
+
+    .gtr-invoice-total strong {
+        font-size: 19px;
+    }
+
+    .gtr-invoice-actions {
+        flex-direction: column;
+    }
+
+    .gtr-action-button {
+        width: 100%;
+    }
+}
+
+/* 20 — SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .gtr-heading h1 {
+        font-size: 35px;
+    }
+
+    .gtr-panel-heading {
+        flex-direction: column;
+    }
+
+    .gtr-color-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gtr-wheel-choice {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .gtr-wheel-details strong {
+        font-size: 9px;
+    }
+
+    .gtr-wheel-price {
+        font-size: 9px;
+    }
+
+    .gtr-summary-row span,
+    .gtr-summary-row strong {
+        font-size: 9px;
+    }
+}
+
+/* 21 — PRINT INVOICE */
+
+@media print {
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    html,
+    body {
+        background: #fff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #gtrInvoice,
+    #gtrInvoice * {
+        visibility: visible !important;
+    }
+
+    #gtrInvoice {
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 25px !important;
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #ddd !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    #gtrInvoice .gtr-invoice-heading span,
+    #gtrInvoice .gtr-invoice-number,
+    #gtrInvoice .gtr-invoice-row span,
+    #gtrInvoice .gtr-invoice-section-title,
+    #gtrInvoice .gtr-invoice-note {
+        color: #555 !important;
+    }
+
+    #gtrInvoice .gtr-invoice-heading h3,
+    #gtrInvoice .gtr-invoice-number strong,
+    #gtrInvoice .gtr-invoice-row strong,
+    #gtrInvoice .gtr-invoice-total strong {
+        color: #111 !important;
+    }
+
+    #gtrInvoice .gtr-invoice-row {
+        border-bottom: 1px solid #ddd !important;
+    }
+
+    #gtrInvoice .gtr-invoice-divider {
+        background: #ddd !important;
+    }
+
+    #gtrInvoice .gtr-invoice-total {
+        border-top: 1px solid #999 !important;
+    }
+}

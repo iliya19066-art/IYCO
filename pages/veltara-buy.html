@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IYCO | VELTARA</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/veltara-buy.css">
+</head>
+
+<body>
+
+    <main class="veltara-buy-page">
+
+        <section class="veltara-hero">
+            <span class="eyebrow">IYCO AUTOMOTIVE COLLECTION</span>
+            <h1>VELTARA</h1>
+            <p>ENGINEERED FOR DISTINCTION</p>
+        </section>
+
+        <section class="veltara-catalog">
+
+            <div class="catalog-heading">
+                <span>EXPLORE THE COLLECTION</span>
+                <h2>Choose Your VELTARA</h2>
+                <p>Discover the model that defines your journey.</p>
+            </div>
+
+            <div class="catalog-search">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="modelSearch"
+                    placeholder="Search VELTARA models..."
+                    autocomplete="off"
+                >
+
+                <span class="search-label">SEARCH</span>
+            </div>
+
+            <div class="search-count" id="searchCount">
+                3 MODELS AVAILABLE
+            </div>
+
+            <div class="veltara-model-list" id="modelList">
+
+                <!-- VELTARA GX -->
+
+                <a class="model-card"
+                   href="veltara-gx-buy.html"
+                   data-search="veltara gx executive luxury sedan">
+
+                    <div class="model-info">
+                        <span>01 / EXECUTIVE SEDAN</span>
+                        <h2>VELTARA GX</h2>
+                        <p>Luxury. Comfort. Precision.</p>
+
+                        <span class="explore-link">
+                            EXPLORE MODEL ↗
+                        </span>
+                    </div>
+
+                    <div class="model-image">
+                        <img
+                            src="../.images/1798635248108.jpg"
+                            alt="VELTARA GX"
+                        >
+                    </div>
+
+                </a>
+
+                <!-- VELTARA GTX -->
+
+                <a class="model-card"
+                   href="veltara-gtx-buy.html"
+                   data-search="veltara gtx sport performance luxury">
+
+                    <div class="model-info">
+                        <span>02 / SPORT LUXURY</span>
+                        <h2>VELTARA GTX</h2>
+                        <p>Performance meets refinement.</p>
+
+                        <span class="explore-link">
+                            EXPLORE MODEL ↗
+                        </span>
+                    </div>
+
+                    <div class="model-image">
+                        <img
+                            src="../.images/1798635249616.jpg"
+                            alt="VELTARA GTX"
+                        >
+                    </div>
+
+                </a>
+
+                <!-- VELTARA GTR -->
+
+                <a class="model-card"
+                   href="veltara-gtr-buy.html"
+                   data-search="veltara gtr grand tourer performance">
+
+                    <div class="model-info">
+                        <span>03 / GRAND TOURER</span>
+                        <h2>VELTARA GTR</h2>
+                        <p>Power. Presence. Character.</p>
+
+                        <span class="explore-link">
+                            EXPLORE MODEL ↗
+                        </span>
+                    </div>
+
+                    <div class="model-image">
+                        <img
+                            src="../.images/1798635251547.jpg"
+                            alt="VELTARA GTR"
+                        >
+                    </div>
+
+                </a>
+
+            </div>
+
+            <div class="no-results" id="noResults" hidden>
+                NO MATCHING MODELS FOUND
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const searchInput = document.getElementById("modelSearch");
+            const cards = document.querySelectorAll(".model-card");
+            const noResults = document.getElementById("noResults");
+            const searchCount = document.getElementById("searchCount");
+
+            function searchModels() {
+
+                const query = searchInput.value.trim().toLowerCase();
+
+                let visibleCount = 0;
+
+                cards.forEach(function (card) {
+
+                    const searchableText =
+                        (card.dataset.search + " " + card.textContent).toLowerCase();
+
+                    const matches = searchableText.includes(query);
+
+                    card.hidden = !matches;
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+
+                });
+
+                noResults.hidden = visibleCount !== 0;
+
+                searchCount.textContent =
+                    visibleCount + (visibleCount === 1
+                        ? " MODEL AVAILABLE"
+                        : " MODELS AVAILABLE");
+
+            }
+
+            searchInput.addEventListener("input", searchModels);
+
+        });
+
+    </script>
+
+</body>
+</html>

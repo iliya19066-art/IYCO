@@ -1,0 +1,348 @@
+
+/* =========================================
+   IYCO ENGINES PAGE
+========================================= */
+
+.engines-page {
+    width: 100%;
+    background: #080808;
+    color: #ffffff;
+    min-height: 100vh;
+    padding-bottom: 80px;
+    box-sizing: border-box;
+}
+
+
+/* HERO */
+
+.engines-hero {
+    width: 100%;
+    padding: 110px 20px 75px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.hero-label {
+    display: block;
+    color: #999999;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.engines-hero h1 {
+    color: #ffffff;
+    font-size: clamp(38px, 7vw, 76px);
+    font-weight: 700;
+    letter-spacing: 8px;
+    margin: 0;
+}
+
+.engines-hero p {
+    color: #999999;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    margin-top: 20px;
+}
+
+.hero-line {
+    width: 65px;
+    height: 2px;
+    background: #ffffff;
+    margin: 35px auto 0;
+}
+
+
+/* ENGINE CONTAINER */
+
+.engines-container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+}
+
+
+/* ENGINE CARD */
+
+.engine-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: #111111;
+    border: 1px solid #252525;
+    padding: 38px;
+    border-radius: 4px;
+}
+
+
+/* ENGINE HEADING */
+
+.engine-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.engine-number {
+    display: block;
+    color: #777777;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.engine-heading h2 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.engine-vehicle {
+    color: #999999;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+
+/* ENGINE IMAGE */
+
+.engine-image {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    position: relative;
+
+    background: #080808;
+    border: 1px solid #252525;
+    border-radius: 3px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 38px;
+}
+
+.engine-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+.engine-image:hover img {
+    transform: scale(1.025);
+}
+
+
+/* SECTION HEADING */
+
+.section-heading {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    margin: 0 0 22px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #303030;
+}
+
+
+/* SPECIFICATIONS TABLES */
+
+.specifications-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.spec-table tr {
+    border-bottom: 1px solid #292929;
+}
+
+.spec-table tr:last-child {
+    border-bottom: none;
+}
+
+.spec-table th,
+.spec-table td {
+    padding: 17px 12px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.spec-table th {
+    width: 37%;
+    color: #858585;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.spec-table td {
+    color: #e2e2e2;
+    font-weight: 400;
+}
+
+
+/* ENGINEERING PHILOSOPHY */
+
+.engineering-philosophy {
+    margin-top: 38px;
+    padding: 28px;
+    background: #181818;
+    border-left: 2px solid #777777;
+}
+
+.engineering-philosophy h3 {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin: 0 0 20px;
+}
+
+.engineering-philosophy p {
+    color: #bcbcbc;
+    font-size: 14px;
+    line-height: 2.2;
+    margin: 0;
+    text-align: left;
+}
+
+
+/* FOOTER */
+
+.site-footer {
+    width: 100%;
+    padding: 30px 15px;
+    box-sizing: border-box;
+    background: #050505;
+    border-top: 1px solid #222222;
+    text-align: center;
+}
+
+.site-footer h2 {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .engine-card {
+        padding: 25px;
+    }
+
+    .engine-image {
+        aspect-ratio: 16 / 9;
+    }
+
+    .specifications-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .spec-table th,
+    .spec-table td {
+        padding: 14px 10px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .engines-hero {
+        padding: 80px 15px 55px;
+    }
+
+    .engines-hero h1 {
+        letter-spacing: 4px;
+    }
+
+    .engines-hero p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .engines-container {
+        width: 94%;
+        gap: 30px;
+    }
+
+    .engine-card {
+        padding: 18px;
+    }
+
+    .engine-heading h2 {
+        font-size: 24px;
+    }
+
+    .engine-image {
+        aspect-ratio: 4 / 3;
+        margin-bottom: 28px;
+    }
+
+    .engine-image img {
+        object-fit: contain;
+    }
+
+    .section-heading {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .spec-table th,
+    .spec-table td {
+        font-size: 11px;
+        padding: 13px 7px;
+    }
+
+    .spec-table th {
+        width: 34%;
+        letter-spacing: 0.5px;
+    }
+
+    .engineering-philosophy {
+        padding: 20px 16px;
+        margin-top: 28px;
+    }
+
+    .engineering-philosophy h3 {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .engineering-philosophy p {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+}
